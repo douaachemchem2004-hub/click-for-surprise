@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+
+  <!-- Cute Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #ffc0cb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Pacifico', cursive;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 10px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background-color: #ff69b4;
+      color: white;
+    }
+
+    .no {
+      background-color: #ddd;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    img {
+      width: 250px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- First Page -->
+  <div class="container" id="question">
+    <h1>Will you be my Valentine, Musawir? 💖</h1>
+    <button class="yes" onclick="showYes()">Yes</button>
+    <button class="no" onclick="showNo()">No</button>
+    <p id="wrong" style="color:red;"></p>
+  </div>
+
+  <!-- Yes Page -->
+  <div class="container hidden" id="yesPage">
+    <h1>Yaaay!!! 🎉💘</h1>
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="celebration gif">
+  </div>
+
+  <script>
+    function showYes() {
+  document.getElementById("question").classList.add("hidden");
+  document.getElementById("yesPage").classList.remove("hidden");
+
+  // Confetti explosion
+  confetti({
+    particleCount: 150,
+    spread: 70,
+    origin: { y: 0.6 }
+  });
+
+  // Continuous falling confetti
+  let duration = 2 * 1000;
+  let end = Date.now() + duration;
+
+  (function frame() {
+    confetti({
+      particleCount: 5,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0 }
+    });
+    confetti({
+      particleCount: 5,
+      angle: 120,
+      spread: 55,
+      origin: { x: 1 }
+    });
+
+    if (Date.now() < end) {
+      requestAnimationFrame(frame);
+    }
+  })();
+}
+
+
+    function showNo() {
+      document.getElementById("wrong").innerText = "Wrong answer, try again 😌";
+    }
+  </script>
+
+</body>
+</html>
